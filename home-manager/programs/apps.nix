@@ -8,8 +8,11 @@
   ];
 
   home.packages = with pkgs; [
-    vesktop
+    # vesktop
+    discord
     protonup-ng
+    bottles # switch to flatpak? 
+    lutris
     mangohud # gaming performance monitor
     obs-studio
     caido-cli

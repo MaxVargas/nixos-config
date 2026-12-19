@@ -10,4 +10,7 @@
       profiles.${username} = {};
     };
   };
+  home.packages = with pkgs; [
+    ladybird
+  ];
 }

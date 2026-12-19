@@ -185,6 +185,7 @@
           liberation_ttf
         ];
     };
+    extraCompatPackages = [ pkgs.dwproton-bin ] ;
   };
   hardware.steam-hardware.enable = true;
   programs.gamemode.enable = true;
@@ -234,26 +235,32 @@
   services.getty.autologinUser = "hotdog";
 
   # Enable NVIDIA and gaming drivers
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia.modesetting.enable = true; # if wayland is buggy
-  hardware.nvidia.open = true;
-  hardware.graphics.enable = true;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
+  services.xserver.videoDrivers = [ 
+    #"nvidia" 
+    "amdgpu" 
+  ];
+  # hardware.nvidia.modesetting.enable = true; # if wayland is buggy
+  # hardware.nvidia.open = true;
+  # hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
 
   #####################################
   # Window manager
 
   environment.sessionVariables = {
     # If your cursor becomes invisible
-    # WLR_NO_HARDWARE_CURSORS = "1";
+    WLR_NO_HARDWARE_CURSORS = "1";
     # Hint electron apps to use wayland
     NIXOS_OZONE_WL = "1";
     # LIBSEAT_BACKEND = "logind";
-    LIBVA_DRIVER_NAME = "nvidia";
+    LIBVA_DRIVER_NAME = "radeonsi"; # radeonsi for AMD ; nvidia for NVIDIA
     XDG_SESSION_TYPE = "wayland";
-    GBM_BACKEND = "nvidia-drm";
-    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-    WLR_NO_HARDWARE_CURSORS = "1";
+    # We don't have to set these for AMD?
+    # GBM_BACKEND = "nvidia-drm";
+    # __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
 
   xdg.portal = {

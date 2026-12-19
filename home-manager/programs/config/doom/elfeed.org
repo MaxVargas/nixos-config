@@ -5,4 +5,5 @@
 *** [[https://mitchellh.com/feed.xml][Mitchell Hashimoto]]
 *** [[https://マリウス.com/index.xml][マリウス]]
 *** [[https://shape-of-code.com/feed/][Shape of Code]]
+*** *[[https:protocols-made-fun.com/feed][Protocols Made Fun]]
 ** Miscellany :misc:
